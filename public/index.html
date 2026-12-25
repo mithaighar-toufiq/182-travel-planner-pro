@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#182 Travel Planner Pro — Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#0f2a43" stroke="#e0a458" stroke-width="2.6"/><path d="M24 8 L29 24 L24 40 L19 24 Z" fill="#f4ead8"/><path d="M8 24 L24 19 L40 24 L24 29 Z" fill="#0e7c7b"/><circle cx="24" cy="24" r="3" fill="#e0a458"/></svg>
+    <div>
+      <h1>YatraDesk</h1>
+      <p class="sub">#182 · Travel Planner Pro · <span class="lvl">Advanced</span></p>
+    </div>
+  </div>
+  <div class="head-stats">
+    <div><strong id="statTrips">0</strong><span>Trips planned</span></div>
+    <div><strong id="statWishlist">0</strong><span>Wishlist places</span></div>
+    <div><strong id="statBudgetUsed">-</strong><span>Selected trip budget used</span></div>
+  </div>
+</header>
+
+<div class="banner">Planning tool only — no bookings, tickets or payments happen here. Destination budgets are rough sample estimates in INR per person per day (stay, food, local travel); real prices vary by season and booking time, so verify everything yourself before you travel. Sample data is marked as sample; everything stays in your browser.</div>
+
+<nav class="tabs" role="tablist">
+  <button type="button" class="tab active" data-tab="destinations">Destinations</button>
+  <button type="button" class="tab" data-tab="trips">My Trips + Itinerary</button>
+  <button type="button" class="tab" data-tab="budget">Budget + Expense Split</button>
+  <button type="button" class="tab" data-tab="packing">Packing Checklist</button>
+</nav>
+
+<main>
+  <!-- DESTINATIONS -->
+  <section id="tab-destinations" class="tabpage active">
+    <div class="toolbar">
+      <input id="destSearch" type="search" placeholder="Search place, state or tag (beach, hills, heritage)" aria-label="Search destinations">
+      <select id="destRegion" aria-label="Filter by region"><option value="">All regions</option></select>
+      <select id="destBudget" aria-label="Filter by daily budget">
+        <option value="">Any daily budget</option>
+        <option value="low">Under INR 2,000/day</option>
+        <option value="mid">INR 2,000 - 3,500/day</option>
+        <option value="high">Above INR 3,500/day</option>
+      </select>
+      <select id="destSort" aria-label="Sort destinations">
+        <option value="name">Sort: Name A-Z</option>
+        <option value="budget-asc">Sort: Budget low first</option>
+        <option value="budget-desc">Sort: Budget high first</option>
+        <option value="score-desc">Sort: Score high first</option>
+      </select>
+      <label class="chk"><input id="destWishOnly" type="checkbox"> Wishlist only</label>
+      <button type="button" class="btn primary" id="btnToggleDestForm">Add destination</button>
+    </div>
+
+    <form id="destForm" class="panel form-panel" hidden>
+      <h2 id="destFormTitle">Add custom destination</h2>
+      <div class="grid-form">
+        <label>Place name *<input id="fDestName" type="text" maxlength="50" placeholder="e.g. Coorg"></label>
+        <label>State *<input id="fDestState" type="text" maxlength="40" placeholder="e.g. Karnataka"></label>
+        <label>Region
+          <select id="fDestRegion"><option>North</option><option>South</option><option>East</option><option>West</option><option>Central</option><option>North-East</option></select>
+        </label>
+        <label>Best months<input id="fDestMonths" type="text" maxlength="40" placeholder="e.g. Oct - Feb"></label>
+        <label>Est. budget per day (INR) *<input id="fDestBudget" type="number" min="200" max="100000" step="50" placeholder="e.g. 2500"></label>
+        <label>Your score (0-10)<input id="fDestScore" type="number" min="0" max="10" step="0.1" placeholder="e.g. 8.5"></label>
+        <label>Tags (comma separated)<input id="fDestTags" type="text" maxlength="80" placeholder="e.g. hills, coffee, nature"></label>
+        <label class="wide">About this place<textarea id="fDestDesc" rows="2" maxlength="300"></textarea></label>
+      </div>
+      <p class="error" id="destError" role="alert"></p>
+      <div class="row">
+        <button type="submit" class="btn primary">Save destination</button>
+        <button type="button" class="btn" id="btnCancelDest">Cancel</button>
+      </div>
+    </form>
+
+    <p class="muted" id="destCount"></p>
+    <div id="destGrid" class="card-grid"></div>
+    <p class="muted" id="destEmpty" hidden>No destination matches. Try clearing search or filters.</p>
+  </section>
+
+  <!-- TRIPS -->
+  <section id="tab-trips" class="tabpage">
+    <div class="split">
+      <aside>
+        <form class="panel" id="tripForm">
+          <h2 id="tripFormTitle">Plan a new trip</h2>
+          <label>Trip name *<input id="fTripName" type="text" maxlength="60" placeholder="e.g. Goa with friends"></label>
+          <label>Destination *<input id="fTripDest" type="text" maxlength="60" placeholder="e.g. Goa"></label>
+          <div class="grid-form">
+            <label>Start date *<input id="fTripStart" type="date"></label>
+            <label>End date *<input id="fTripEnd" type="date"></label>
+          </div>
+          <label>Total budget (INR) *<input id="fTripBudget" type="number" min="100" max="10000000" step="100" placeholder="e.g. 30000"></label>
+          <label>Travellers (comma separated) *<input id="fTripMembers" type="text" maxlength="200" placeholder="e.g. Toufiq, Raees, Imran"></label>
+          <p class="error" id="tripError" role="alert"></p>
+          <div class="row">
+            <button type="submit" class="btn primary" id="btnSaveTrip">Create trip</button>
+            <button type="button" class="btn" id="btnCancelTrip" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <section class="panel" style="margin-top:16px">
+          <h2>Your trips</h2>
+          <div id="tripList" class="list"></div>
+          <p class="muted" id="tripEmpty" hidden>No trips yet. Create your first one above.</p>
+        </section>
+      </aside>
+      <section class="panel" id="tripDetail"></section>
+    </div>
+  </section>
+
+  <!-- BUDGET -->
+  <section id="tab-budget" class="tabpage">
+    <div id="budgetArea"></div>
+  </section>
+
+  <!-- PACKING -->
+  <section id="tab-packing" class="tabpage">
+    <div id="packingArea"></div>
+  </section>
+</main>
+
+<footer>
+  <span>YatraDesk — sample estimates only, verify prices before travel; your data stays in this browser (localStorage).</span>
+  <strong>Built by MITHAIGHAR TOUFIQ</strong>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

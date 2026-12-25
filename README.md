@@ -1,64 +1,52 @@
-# #182 Travel Planner Pro — Advanced
+# 182-travel-planner-pro - Travel Planner Pro
 
-**YatraDesk** — an offline travel planner for Indian trips: a destination
-browser with sample budget estimates, a trip builder with day-by-day
-itinerary, INR budget tracking with equal expense splitting and settlement,
-and packing checklists.
+Real Node.js backend for destinations, trips and expense splitting. Express serves the frontend from `public/`
+and a REST API backed by a JSON file store (`data.json`, auto-created with
+seed data on first start). Sample seed data is demo data only; bookings made
+through the API are stored locally in `data.json`, no real payment is taken.
 
 Built by MITHAIGHAR TOUFIQ
 
 ## How to run
 
-Double-click `index.html`. It works fully offline via `file://` — no server,
-no internet, no CDN, no external fonts or images. Your data is stored in your
-browser's localStorage on this device only.
+```bash
+npm install
+npm start
+```
 
-## Features
+Then open http://localhost:3000 in your browser.
+Set a different port with the `PORT` environment variable, for example
+`PORT=4000 npm start`.
 
-- **Destinations** — 12 seeded Indian destinations (Jaipur, Goa, Manali,
-  Varanasi, Kochi, Udaipur, Rishikesh, Mysuru, Hampi, Darjeeling, Amritsar,
-  Pondicherry) with state, region, best months, sample estimated budget in
-  INR per person per day, a score out of 10 and tags. Search by place, state
-  or tag; filter by region and budget band; sort by name, budget or score;
-  wishlist toggle with wishlist-only filter. Full CRUD for custom
-  destinations with validation. "Plan trip here" pre-fills the trip form
-  with a 3-day budget estimate.
-- **Trip builder** — create/edit/delete trips with name, destination, start
-  and end dates (end-before-start and over-60-day trips rejected), total
-  budget in INR and traveller names (comma separated, duplicates removed).
-  Editing a trip to fewer days trims out-of-range itinerary items.
-- **Itinerary day planner** — per-day blocks with real calendar dates,
-  time-ordered items (title, place, estimated cost, notes), per-day and
-  whole-trip planned-cost totals, add/edit/delete with day-range validation.
-- **Budget tracker** — budget vs spent vs remaining, percent-used bar that
-  flags over-budget, per-person share, and spending-by-category bars
-  (Transport, Stay, Food, Activities, Shopping, Other).
-- **Expense split** — every expense records who paid; balances show paid vs
-  equal share per person, and a greedy settlement table lists the minimum
-  set of "who pays whom" transfers. Members removed from a trip who still
-  paid expenses are kept in the calculation so nobody's money disappears.
-- **Packing checklist** — per-trip list with Essentials / Beach / Winter /
-  Documents templates (duplicates skipped), custom items, tick-off progress
-  bar, untick-all and remove-ticked actions.
-- Money is shown in INR with Indian digit grouping (for example
-  INR 1,00,000). All user text is HTML-escaped before rendering (XSS-safe).
-  localStorage access is guarded with try/catch.
+## API endpoints
 
-## Architecture
+- GET /health
+- GET /api/destinations (filters: region, wishlist=true, q)
+- GET /api/destinations/:id
+- POST /api/destinations
+- PUT /api/destinations/:id
+- DELETE /api/destinations/:id
+- GET /api/trips
+- GET /api/trips/:id
+- POST /api/trips
+- PUT /api/trips/:id
+- DELETE /api/trips/:id
+- POST /api/trips/:id/expenses
+- DELETE /api/trips/:id/expenses/:expenseId
+- GET /api/trips/:id/summary
 
-- `index.html` — structure, inline SVG compass logo, disclaimer banner, tabs.
-- `style.css` — deep navy + sand + teal design, responsive layout.
-- `script.js` — single-file app: seed data, guarded persistence, pure
-  functions for trip days, member parsing, category totals, balances and
-  settlement, render functions per tab. `window.TravelApp` exposes the pure
-  functions for automated checks.
+Validation errors return HTTP 400, missing records return 404, and conflicts
+(duplicate records, sold-out tiers, taken seats, fully booked rooms) return 409.
 
-## Honest limits
+## Example requests
 
-- Planning tool only — no bookings, tickets, payments, maps or live prices.
-  Destination budgets and scores are rough sample estimates; real costs vary
-  by season, city and booking time. Verify prices and availability yourself.
-- Expense split is equal-share only; unequal shares (for example one person
-  skipping an activity) are not modelled.
-- No accounts or sync; data lives in one browser's localStorage and is lost
-  if site data is cleared.
+```bash
+curl http://localhost:3000/api/destinations
+curl -X POST http://localhost:3000/api/trips -H "Content-Type: application/json" -d '{"name":"Goa Trip","destination":"Goa","startDate":"2027-02-01","endDate":"2027-02-04","budget":25000,"members":["Toufiq","Friend"]}'
+```
+
+## Notes
+
+- Data is stored in `data.json` next to `server.js`. Delete that file to reset
+  back to the seed data. It is listed in `.gitignore`, along with `node_modules`.
+- The frontend in `public/` is the original project UI.

@@ -1,0 +1,13 @@
+{
+  "name": "182-travel-planner-pro",
+  "version": "1.0.0",
+  "description": "Travel Planner Pro - Node.js Express backend with JSON file store",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "license": "MIT"
+}
